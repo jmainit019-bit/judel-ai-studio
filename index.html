@@ -31,7 +31,8 @@ button{padding:13px;background:#8145bc;color:white;border:0;border-radius:9px;wi
 <h2>AI Creative Studio</h2>
 <div class="tabs">
 <button id="imageMode">AI Image</button>
-<button id="videoMode">AI Video</button>
+<button id="dramaMode">AI Drama</button>
+<button id="affiliateMode">AI Affiliate</button>
 </div>
 <textarea id="prompt" placeholder="Describe your image..."></textarea><label for="referenceImage">📷 Upload Reference Image</label>
 <input type="file" id="referenceImage" accept="image/*">
@@ -61,10 +62,16 @@ generateBtn.textContent='Generate Image';
 statusText.textContent='Image mode selected';
 };
 
-document.getElementById('videoMode').onclick=()=>{
-mode='video';
-generateBtn.textContent='Generate Video';
-statusText.textContent='Video generation is not connected yet.';
+document.getElementById('dramaMode').onclick=()=>{
+mode='drama';
+generateBtn.textContent='Create AI Drama';
+statusText.textContent='AI Drama mode selected';
+};
+
+document.getElementById('affiliateMode').onclick=()=>{
+mode='affiliate';
+generateBtn.textContent='Create AI Affiliate';
+statusText.textContent='AI Affiliate mode selected';
 };
 
 generateBtn.onclick=async()=>{
