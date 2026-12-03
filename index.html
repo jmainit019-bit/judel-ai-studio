@@ -76,9 +76,29 @@ statusText.textContent='AI Affiliate mode selected';
 
 generateBtn.onclick=async()=>{
 if(mode==='drama'){
-statusText.textContent='AI Drama video provider is not connected yet.';
+const prompt=promptInput.value.trim();
+
+if(!prompt){
+statusText.textContent='Please enter your drama prompt first.';
 return;
-}if(mode==='affiliate'){
+}
+
+generateBtn.disabled=true;
+statusText.textContent='Testing AI Drama video...';
+result.innerHTML='';
+
+try{
+const video=await puter.ai.txt2vid(prompt,true);
+result.appendChild(video);
+statusText.textContent='Sample video generated!';
+}catch(error){
+statusText.textContent='Video error: '+error.message;
+}finally{
+generateBtn.disabled=false;
+}
+return;
+}
+if(mode==='affiliate'){
 statusText.textContent='AI Affiliate video provider is not connected yet.';
 return;
 }
