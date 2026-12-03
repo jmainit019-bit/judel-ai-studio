@@ -88,7 +88,7 @@ statusText.textContent='Testing AI Drama video...';
 result.innerHTML='';
 
 try{
-const video=await puter.ai.txt2vid(prompt,true);
+const video=await puter.ai.txt2vid(prompt);
 result.appendChild(video);
 statusText.textContent='Sample video generated!';
 }catch(error){
