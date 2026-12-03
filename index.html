@@ -19,6 +19,84 @@ button{padding:13px;background:#8145bc;color:white;border:0;border-radius:9px;wi
 </style>
 </head>
 <body>
+    <script src="https://js.puter.com/v2/"></script>
+    <script>
+    const aiButton = document.getElementById('generateBtn');
+    const aiPrompt = document.getElementById('prompt');
+    const aiStatus = document.getElementById('status');
+
+    aiButton.addEventListener('click', async function() {
+      const promptText = aiPrompt.value.trim();
+
+        if (!promptText) {
+            aiStatus.textContent = 'Please enter a prompt first.';
+                return;
+                  }
+
+                    aiButton.disabled = true;
+                      aiStatus.textContent = 'Generating your image... Please wait.';
+
+                        try {
+                            const generatedImage = await puter.ai.txt2img(promptText);
+
+                                generatedImage.style.width = '100%';
+                                    generatedImage.style.borderRadius = '12px';
+                                        generatedImage.style.marginTop = '15px';
+
+                                            const oldImage = document.getElementById('aiResult');
+                                                if (oldImage) oldImage.remove();
+
+                                                    generatedImage.id = 'aiResult';
+                                                        document.querySelector('.card').appendChild(generatedImage);
+
+                                                            aiStatus.textContent = 'Image generated successfully!';
+                                                              } catch (error) {
+                                                                  aiStatus.textContent = 'Error: ' + error.message;
+                                                                    } finally {
+                                                                        aiButton.disabled = false;
+                                                                          }
+                                                                          });
+                                                                          </script>
+                                                                          
+    <script src="https://js.puter.com/v2/"></script>
+    <script>
+    const aiButton = document.getElementById('generateBtn');
+    const aiPrompt = document.getElementById('prompt');
+    const aiStatus = document.getElementById('status');
+
+    aiButton.addEventListener('click', async function() {
+      const promptText = aiPrompt.value.trim();
+
+        if (!promptText) {
+            aiStatus.textContent = 'Please enter a prompt first.';
+                return;
+                  }
+
+                    aiButton.disabled = true;
+                      aiStatus.textContent = 'Generating your image... Please wait.';
+
+                        try {
+                            const generatedImage = await puter.ai.txt2img(promptText);
+
+                                generatedImage.style.width = '100%';
+                                    generatedImage.style.borderRadius = '12px';
+                                        generatedImage.style.marginTop = '15px';
+
+                                            const oldImage = document.getElementById('aiResult');
+                                                if (oldImage) oldImage.remove();
+
+                                                    generatedImage.id = 'aiResult';
+                                                        document.querySelector('.card').appendChild(generatedImage);
+
+                                                            aiStatus.textContent = 'Image generated successfully!';
+                                                              } catch (error) {
+                                                                  aiStatus.textContent = 'Error: ' + error.message;
+                                                                    } finally {
+                                                                        aiButton.disabled = false;
+                                                                          }
+                                                                          });
+                                                                          </script>
+
 <header>
 <h1>✨ Judel AI Studio</h1>
 <p>Create Images. Create Videos.</p>
