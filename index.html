@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Judel AI Studio</title>
 <style>
 body{margin:0;background:#100d19;color:white;font-family:Arial}
@@ -11,10 +11,11 @@ header{padding:25px;background:#20172e}
 h1{color:#c69aff}
 main{max-width:650px;margin:auto;padding:20px}
 .card{background:#251d32;padding:22px;border-radius:16px;margin-top:20px}
-textarea,select{width:100%;padding:13px;margin:12px 0;background:#17121f;color:white;border:1px solid #76549c;border-radius:9px}
-button{padding:13px;background:#8145bc;color:white;border:0;border-radius:9px;width:100%;font-weight:bold}
+textarea,select,input{box-sizing:border-box;width:100%;padding:13px;margin:12px 0;background:#17121f;color:white;border:1px solid #76549c;border-radius:9px}
+button{padding:13px;background:#8145bc;color:white;border:0;border-radius:9px;width:100%;font-weight:bold;cursor:pointer}
 .tabs{display:flex;gap:10px}
 .tabs button{width:50%}
+#status{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -26,8 +27,8 @@ button{padding:13px;background:#8145bc;color:white;border:0;border-radius:9px;wi
 <div class="card">
 <h2>AI Creative Studio</h2>
 <div class="tabs">
-<button onclick="mode='image';status.textContent='Image mode selected'">AI Image</button>
-<button onclick="mode='video';status.textContent='Video mode selected'">AI Video</button>
+<button id="imageMode">AI Image</button>
+<button id="videoMode">AI Video</button>
 </div>
 <textarea id="prompt" placeholder="Describe your image or video..."></textarea>
 <select id="ratio">
@@ -37,19 +38,33 @@ button{padding:13px;background:#8145bc;color:white;border:0;border-radius:9px;wi
 </select>
 <input type="file" id="photo" accept="image/*">
 <br><br>
-<button onclick="generate()">Generate</button>
+<button id="generateBtn" type="button">Generate</button>
 <p id="status">Welcome to Judel AI Studio!</p>
 </div>
 </main>
 <script>
-let mode='image';
-function generate(){
-if(!prompt.value.trim()){
-status.textContent='Please enter your prompt.';
+const promptInput=document.getElementById('prompt');
+const statusText=document.getElementById('status');
+const generateBtn=document.getElementById('generateBtn');
+let selectedMode='image';
+
+document.getElementById('imageMode').addEventListener('click',()=>{
+selectedMode='image';
+statusText.textContent='Image mode selected';
+});
+
+document.getElementById('videoMode').addEventListener('click',()=>{
+selectedMode='video';
+statusText.textContent='Video mode selected';
+});
+
+generateBtn.addEventListener('click',()=>{
+if(!promptInput.value.trim()){
+statusText.textContent='Please enter your prompt first.';
 return;
 }
-status.textContent='AI provider connection is needed to generate real '+mode+'s.';
-}
+statusText.textContent='Button working! AI provider connection is still needed for real '+selectedMode+' generation.';
+});
 </script>
 </body>
 </html>
