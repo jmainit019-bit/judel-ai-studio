@@ -6,58 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Judel AI Studio</title>
 <style>
-body{margin:0;background:#100d19;color:white;font-family:Arial}
-header{padding:25px;background:#20172e}
+body{margin:0;background:#100d19;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#20172e;text-align:center}
 h1{color:#c69aff}
 main{max-width:650px;margin:auto;padding:20px}
 .card{background:#251d32;padding:22px;border-radius:16px;margin-top:20px}
-textarea,select,input{box-sizing:border-box;width:100%;padding:13px;margin:12px 0;background:#17121f;color:white;border:1px solid #76549c;border-radius:9px}
-button{padding:13px;background:#8145bc;color:white;border:0;border-radius:9px;width:100%;font-weight:bold;cursor:pointer}
+textarea,select{box-sizing:border-box;width:100%;padding:13px;margin:12px 0;background:#17121f;color:white;border:1px solid #76549c;border-radius:9px}
+button{padding:13px;background:#8145bc;color:white;border:0;border-radius:9px;width:100%;font-weight:bold}
 .tabs{display:flex;gap:10px}
 .tabs button{width:50%}
+#result img{width:100%;border-radius:12px;margin-top:15px}
 #status{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-    <script src="https://js.puter.com/v2/"></script>
-    <script>
-    const aiButton = document.getElementById('generateBtn');
-    const aiPrompt = document.getElementById('prompt');
-    const aiStatus = document.getElementById('status');
-
-    aiButton.addEventListener('click', async function() {
-      const promptText = aiPrompt.value.trim();
-
-        if (!promptText) {
-            aiStatus.textContent = 'Please enter a prompt first.';
-                return;
-                  }
-
-                    aiButton.disabled = true;
-                      aiStatus.textContent = 'Generating your image... Please wait.';
-
-                        try {
-                            const generatedImage = await puter.ai.txt2img(promptText);
-
-                                generatedImage.style.width = '100%';
-                                    generatedImage.style.borderRadius = '12px';
-                                        generatedImage.style.marginTop = '15px';
-
-                                            const oldImage = document.getElementById('aiResult');
-                                                if (oldImage) oldImage.remove();
-
-                                                    generatedImage.id = 'aiResult';
-                                                        document.querySelector('.card').appendChild(generatedImage);
-
-                                                            aiStatus.textContent = 'Image generated successfully!';
-                                                              } catch (error) {
-                                                                  aiStatus.textContent = 'Error: ' + error.message;
-                                                                    } finally {
-                                                                        aiButton.disabled = false;
-                                                                          }
-                                                                          });
-                                                                          </script>
-
 <header>
 <h1>✨ Judel AI Studio</h1>
 <p>Create Images. Create Videos.</p>
@@ -69,41 +31,65 @@ button{padding:13px;background:#8145bc;color:white;border:0;border-radius:9px;wi
 <button id="imageMode">AI Image</button>
 <button id="videoMode">AI Video</button>
 </div>
-<textarea id="prompt" placeholder="Describe your image or video..."></textarea>
+<textarea id="prompt" placeholder="Describe your image..."></textarea>
 <select id="ratio">
-<option>9:16 Vertical</option>
-<option>16:9 Landscape</option>
-<option>1:1 Square</option>
+<option value="9:16">9:16 Vertical</option>
+<option value="16:9">16:9 Landscape</option>
+<option value="1:1">1:1 Square</option>
 </select>
-<input type="file" id="photo" accept="image/*">
-<br><br>
-<button id="generateBtn" type="button">Generate</button>
+<button id="generateBtn">Generate Image</button>
 <p id="status">Welcome to Judel AI Studio!</p>
+<div id="result"></div>
 </div>
 </main>
+
+<script src="https://js.puter.com/v2/"></script>
 <script>
 const promptInput=document.getElementById('prompt');
 const statusText=document.getElementById('status');
 const generateBtn=document.getElementById('generateBtn');
-let selectedMode='image';
+const result=document.getElementById('result');
 
-document.getElementById('imageMode').addEventListener('click',()=>{
-selectedMode='image';
+let mode='image';
+
+document.getElementById('imageMode').onclick=()=>{
+mode='image';
+generateBtn.textContent='Generate Image';
 statusText.textContent='Image mode selected';
-});
+};
 
-document.getElementById('videoMode').addEventListener('click',()=>{
-selectedMode='video';
-statusText.textContent='Video mode selected';
-});
+document.getElementById('videoMode').onclick=()=>{
+mode='video';
+generateBtn.textContent='Generate Video';
+statusText.textContent='Video generation is not connected yet.';
+};
 
-generateBtn.addEventListener('click',()=>{
-if(!promptInput.value.trim()){
+generateBtn.onclick=async()=>{
+if(mode==='video'){
+statusText.textContent='Video generation is not connected yet.';
+return;
+}
+
+const prompt=promptInput.value.trim();
+if(!prompt){
 statusText.textContent='Please enter your prompt first.';
 return;
 }
-statusText.textContent='Button working! AI provider connection is still needed for real '+selectedMode+' generation.';
-});
+
+generateBtn.disabled=true;
+statusText.textContent='Generating image... Please wait.';
+result.innerHTML='';
+
+try{
+const image=await puter.ai.txt2img(prompt);
+result.appendChild(image);
+statusText.textContent='Image generated successfully!';
+}catch(error){
+statusText.textContent='Generation error: '+error.message;
+}finally{
+generateBtn.disabled=false;
+}
+};
 </script>
 </body>
 </html>
