@@ -75,8 +75,11 @@ statusText.textContent='AI Affiliate mode selected';
 };
 
 generateBtn.onclick=async()=>{
-if(mode==='video'){
-statusText.textContent='Video generation is not connected yet.';
+if(mode==='drama'){
+statusText.textContent='AI Drama video provider is not connected yet.';
+return;
+}if(mode==='affiliate'){
+statusText.textContent='AI Affiliate video provider is not connected yet.';
 return;
 }
 
