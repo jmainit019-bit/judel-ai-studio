@@ -83,6 +83,19 @@ result.innerHTML='';
 try{
 const image=await puter.ai.txt2img(prompt);
 result.appendChild(image);
+const downloadBtn = document.createElement('a');
+downloadBtn.textContent = '⬇ Download Image';
+downloadBtn.href = image.src;
+downloadBtn.download = 'judel-ai-image.png';
+downloadBtn.style.display = 'block';
+downloadBtn.style.padding = '12px';
+downloadBtn.style.marginTop = '12px';
+downloadBtn.style.background = '#8145bc';
+downloadBtn.style.color = 'white';
+downloadBtn.style.textAlign = 'center';
+downloadBtn.style.textDecoration = 'none';
+downloadBtn.style.borderRadius = '9px';
+result.appendChild(downloadBtn);
 statusText.textContent='Image generated successfully!';
 }catch(error){
 statusText.textContent='Generation error: '+error.message;
